@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Математикалық топқа бөлу</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:white;
+ text-align:center;
+ background:radial-gradient(circle at top,#382477,#10132e 75%);
+ min-height:100vh;
+ padding:25px 15px;
+}
+h1{font-size:clamp(27px,5vw,45px);color:#ffe77b}
+.subtitle{color:#d8d4ff;font-size:18px}
+button{
+ border:0;border-radius:14px;padding:15px 25px;
+ font-size:17px;font-weight:bold;cursor:pointer;
+ margin:12px;background:linear-gradient(135deg,#ffcf55,#ff8d45);
+ color:#25134c;box-shadow:0 5px 20px #0006;
+}
+.groups{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:18px;max-width:1100px;margin:25px auto;
+}
+.card{
+ background:linear-gradient(145deg,#302b68,#171d43);
+ border:2px solid #8d7bff;border-radius:22px;
+ padding:20px;box-shadow:0 8px 25px #0006;
+}
+.card h2{color:#ffe77b;font-size:23px}
+.card .icon{font-size:42px}
+.name{
+ background:#ffffff15;border-radius:10px;
+ padding:10px;margin:7px 0;font-size:16px;
+ animation:appear .4s both;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+#status{color:#a9f7e3;font-size:18px;margin-top:15px}
+footer{color:#aaa;margin-top:35px}
+</style>
+</head>
+
+<body>
+
+<h1>🎲 ТОПҚА БӨЛУ</h1>
+<p class="subtitle">Жай бөлшектерді және аралас сандарды бөлу</p>
+
+<button onclick="makeGroups()">🚀 БАСТАУ</button>
+
+<div id="status">Оқушыларды топтарға бөлуге дайынбыз!</div>
+
+<div class="groups" id="groups"></div>
+
+<button onclick="makeGroups()">🔄 ҚАЙТА БӨЛУ</button>
+
+<footer>Математика әлемі • Нұрасыл ағай</footer>
+
+<script>
+const students = [
+"Абдықүл Сырғалым",
+"Алиасқар Аянұр",
+"Алпысбай Әбдінұр",
+"Аралбек Айзере",
+"Қалықұл Айша",
+"Лесбек Айзере",
+"Маулен Сұлтан",
+"Мусабай Інжу",
+"Мухидин Айару",
+"Нұрлан Гүлдана",
+"Нұрмахан Кәусар",
+"Сансызбай Сафия",
+"Серікбай Ерсұңқар",
+"Сұлтан Раяна",
+"Усирбай Нұрбақыт",
+"Шамсудин Айым",
+"Шыңғысбай Нұрғиса"
+];
+
+const teamInfo = [
+ {name:"ЖАЙ БӨЛШЕКТЕР",icon:"➗",count:6},
+ {name:"АРАЛАС САНДАР",icon:"🔢",count:6},
+ {name:"КЕРІ САНДАР",icon:"🔄",count:5}
+];
+
+function makeGroups(){
+ let shuffled=[...students];
+
+ for(let i=shuffled.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+ }
+
+ let position=0;
+ let html="";
+
+ teamInfo.forEach((team,index)=>{
+  let members=shuffled.slice(position,position+team.count);
+  position+=team.count;
+
+  html+=`
+  <div class="card">
+   <div class="icon">${team.icon}</div>
+   <h2>${index+1}-ТОП</h2>
+   <h2>${team.name}</h2>
+   <p>${team.count} оқушы</p>
+   ${members.map((name,i)=>
+    `<div class="name" style="animation-delay:${i*.08}s">✓ ${name}</div>`
+   ).join("")}
+  </div>`;
+ });
+
+ document.getElementById("groups").innerHTML=html;
+ document.getElementById("status").innerText="🎉 ТОПТАР СӘТТІ ҚҰРЫЛДЫ!";
+}
+
+</script>
+</body>
+</html>
