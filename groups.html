@@ -3,223 +3,373 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Математикалық топқа бөлу</title>
+<title>MATHVERSE 3D | Топқа бөлу</title>
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
- margin:0;
- min-height:100vh;
  font-family:Arial,sans-serif;
- color:white;
+ min-height:100vh;
+ color:#fff;
  background:
- radial-gradient(circle at 20% 10%,#5735a8 0,transparent 35%),
- radial-gradient(circle at 90% 90%,#174d91 0,transparent 35%),
- linear-gradient(135deg,#090b24,#17123d,#101c42);
- padding:25px 15px;
+ radial-gradient(ellipse at 50% 0%,#5133a0 0%,transparent 45%),
+ radial-gradient(ellipse at 100% 100%,#153f82 0%,transparent 40%),
+ #090b20;
+ padding:30px 18px 45px;
+ overflow-x:hidden;
 }
 
-.container{max-width:1150px;margin:auto;text-align:center}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ opacity:.17;
+ background-image:
+ radial-gradient(#fff 1px,transparent 1px);
+ background-size:35px 35px;
+}
 
-.tag{
+.container{
+ max-width:1250px;
+ margin:auto;
+ position:relative;
+}
+
+.top{
+ text-align:center;
+ margin-bottom:42px;
+}
+
+.logo{
  display:inline-block;
- padding:9px 20px;
- border:1px solid #a98cff;
+ padding:10px 25px;
+ border:1px solid #a98aff;
  border-radius:30px;
- color:#d9caff;
- letter-spacing:2px;
+ background:#ffffff12;
+ color:#d7c8ff;
  font-size:12px;
+ letter-spacing:4px;
+ box-shadow:0 0 25px #9874ff55;
 }
 
 h1{
- font-size:clamp(27px,5vw,48px);
- margin:20px 0 8px;
- text-shadow:0 0 25px #9b75ff;
+ font-size:clamp(30px,5vw,55px);
+ margin:22px 0 12px;
+ font-weight:900;
+ letter-spacing:2px;
+ text-shadow:0 0 25px #a78bfa;
 }
 
-.subtitle{color:#c5c6ed;margin-bottom:35px}
+.subtitle{
+ color:#c4c6e9;
+ font-size:15px;
+ letter-spacing:1px;
+}
+
+.line{
+ width:100px;
+ height:4px;
+ margin:22px auto 0;
+ border-radius:10px;
+ background:linear-gradient(90deg,#7c4dff,#39d8ff);
+ box-shadow:0 0 15px #7c4dff;
+}
 
 .cards{
  display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:20px;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:25px;
+ perspective:1000px;
 }
 
 .card{
+ min-height:330px;
  position:relative;
- min-height:260px;
- padding:25px 17px;
- border-radius:25px;
- background:linear-gradient(145deg,#29265f,#171c49);
- border:1px solid #8175d9;
- box-shadow:0 15px 35px #0008,inset 0 0 25px #8175d922;
- transition:.3s;
  overflow:hidden;
+ border-radius:26px;
+ padding:27px 23px;
+ background:linear-gradient(145deg,#30266d,#191c49 65%,#101633);
+ border:1px solid #9a82ff88;
+ box-shadow:
+ 0 20px 35px #0008,
+ inset 0 1px 1px #ffffff44,
+ inset 0 -10px 25px #0005;
+ transition:transform .4s,box-shadow .4s;
 }
 
-.card:hover{transform:translateY(-7px)}
+.card:hover{
+ transform:translateY(-10px) rotateX(3deg);
+ box-shadow:0 25px 45px #0009,0 0 35px #9774ff44;
+}
 
 .card:before{
  content:"";
  position:absolute;
- width:180px;height:180px;
- background:#9d75ff22;
+ width:230px;
+ height:230px;
  border-radius:50%;
- top:-80px;right:-60px;
+ top:-120px;
+ right:-90px;
+ background:#a78bfa22;
+ filter:blur(8px);
 }
 
-.number{
- font-size:13px;
+.card:after{
+ content:"";
+ position:absolute;
+ left:0;
+ bottom:0;
+ width:100%;
+ height:5px;
+ background:linear-gradient(90deg,#8b5cf6,#35d7ff);
+}
+
+.card-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.team-number{
+ color:#c5b5ff;
+ font-size:12px;
  letter-spacing:3px;
- color:#b9adff;
+ font-weight:bold;
 }
 
-.icon{
- font-size:48px;
- margin:15px 0;
- filter:drop-shadow(0 0 12px #a78bfa);
+.badge{
+ width:40px;
+ height:40px;
+ display:grid;
+ place-items:center;
+ border-radius:13px;
+ background:#ffffff18;
+ border:1px solid #ffffff30;
+ font-size:20px;
+}
+
+.symbol{
+ text-align:center;
+ font-size:67px;
+ margin:17px 0 12px;
+ filter:drop-shadow(0 0 17px #a78bfa);
 }
 
 .card h2{
- font-size:19px;
- min-height:45px;
- margin:10px 0;
+ text-align:center;
+ font-size:clamp(16px,2vw,22px);
+ min-height:52px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ letter-spacing:1px;
 }
 
-.count{
- display:inline-block;
- padding:7px 17px;
- border-radius:20px;
- background:#ffffff18;
- color:#ded8ff;
- font-size:13px;
+.student-count{
+ text-align:center;
+ margin:10px auto 17px;
+ display:table;
+ padding:8px 22px;
+ border-radius:30px;
+ background:linear-gradient(90deg,#ffffff20,#ffffff09);
+ border:1px solid #ffffff30;
+ color:#d8d0ff;
+ font-size:12px;
+ letter-spacing:2px;
 }
 
 .names{
- margin-top:20px;
- text-align:left;
- font-size:14px;
- line-height:1.8;
- color:#f0edff;
+ position:relative;
+ z-index:2;
 }
 
 .names div{
- padding:5px 8px;
- margin:4px 0;
- background:#ffffff0d;
- border-radius:8px;
- animation:appear .35s ease both;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:9px 11px;
+ margin:6px 0;
+ border-radius:10px;
+ background:#ffffff0c;
+ border:1px solid #ffffff12;
+ color:#eeeaff;
+ font-size:14px;
+ animation:showName .45s ease both;
 }
 
-@keyframes appear{
- from{opacity:0;transform:translateY(12px)}
- to{opacity:1;transform:translateY(0)}
+.names div span{
+ color:#a995ff;
+ font-size:11px;
+ font-weight:bold;
 }
 
-.buttons{
- margin:35px 0 20px;
+@keyframes showName{
+ from{opacity:0;transform:translateX(-20px)}
+ to{opacity:1;transform:translateX(0)}
+}
+
+.controls{
+ margin-top:42px;
  display:flex;
  justify-content:center;
- gap:15px;
+ align-items:center;
+ gap:18px;
  flex-wrap:wrap;
 }
 
 button{
- border:0;
- padding:16px 35px;
- border-radius:15px;
- font-size:16px;
- font-weight:bold;
  cursor:pointer;
- letter-spacing:1px;
+ border:0;
+ font-size:15px;
+ font-weight:900;
+ letter-spacing:2px;
+ padding:19px 42px;
+ border-radius:15px;
+ transition:.3s;
 }
 
 .start{
  color:white;
- background:linear-gradient(135deg,#9b6cff,#5744df);
- box-shadow:0 7px 25px #8060ff77;
+ background:linear-gradient(135deg,#a16bff,#6143e8);
+ box-shadow:0 8px 0 #39268e,0 15px 35px #815bff66;
+}
+
+.start:hover{
+ transform:translateY(-4px);
+ box-shadow:0 12px 0 #39268e,0 20px 40px #815bff88;
+}
+
+.start:active{
+ transform:translateY(5px);
+ box-shadow:0 3px 0 #39268e;
 }
 
 .reset{
- color:#e5ddff;
- background:#ffffff18;
- border:1px solid #8f80d9;
+ color:#e9e3ff;
+ background:#ffffff12;
+ border:1px solid #9c8be9;
+ box-shadow:0 8px 25px #0004;
 }
 
-button:disabled{opacity:.5;cursor:wait}
+.reset:hover{
+ background:#ffffff25;
+}
+
+button:disabled{
+ opacity:.6;
+ cursor:wait;
+}
 
 .status{
- margin-top:20px;
+ min-height:35px;
+ margin-top:32px;
+ text-align:center;
+ color:#8fffd1;
+ font-size:clamp(15px,3vw,21px);
  font-weight:bold;
- font-size:19px;
- color:#b8ffdf;
- min-height:30px;
+ letter-spacing:1px;
+ text-shadow:0 0 15px #39e9a0;
 }
 
 .footer{
- margin-top:35px;
- font-size:12px;
- color:#999acb;
- letter-spacing:2px;
+ margin-top:40px;
+ text-align:center;
+ color:#777da9;
+ font-size:11px;
+ letter-spacing:4px;
 }
 
-@media(max-width:750px){
- .cards{grid-template-columns:1fr}
- .card{min-height:190px}
- .names{text-align:left}
+@media(max-width:850px){
+ .cards{grid-template-columns:1fr;max-width:550px;margin:auto}
+ .card{min-height:250px}
+ .card h2{font-size:21px}
+ .symbol{font-size:55px}
+}
+
+@media(max-width:450px){
+ body{padding:22px 13px}
+ .card{padding:23px 18px}
+ button{width:100%;padding:17px}
+ .controls{gap:15px}
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
- <div class="tag">MATH • INTERACTIVE • 3D</div>
+ <header class="top">
+  <div class="logo">MATHVERSE 3D • INTERACTIVE</div>
+  <h1>ТОПҚА БӨЛУ</h1>
+  <p class="subtitle">Математикалық саяхат басталады!</p>
+  <div class="line"></div>
+ </header>
 
- <h1>МАТЕМАТИКАЛЫҚ САЯХАТ</h1>
- <div class="subtitle">Оқушыларды кездейсоқ топтарға бөлу жүйесі</div>
+ <main class="cards">
 
- <div class="cards">
-
-  <div class="card">
-   <div class="number">01 • FIRST TEAM</div>
-   <div class="icon">➗</div>
+  <section class="card">
+   <div class="card-top">
+    <span class="team-number">TEAM 01</span>
+    <span class="badge">✦</span>
+   </div>
+   <div class="symbol">➗</div>
    <h2>ЖАЙ БӨЛШЕКТЕР</h2>
-   <div class="count">6 ОҚУШЫ</div>
-   <div class="names" id="group1">Оқушылар күтілуде...</div>
-  </div>
+   <div class="student-count">6 ОҚУШЫ</div>
+   <div class="names" id="group1">
+    <div>Күтілуде...</div>
+   </div>
+  </section>
 
-  <div class="card">
-   <div class="number">02 • SECOND TEAM</div>
-   <div class="icon">🔢</div>
+  <section class="card">
+   <div class="card-top">
+    <span class="team-number">TEAM 02</span>
+    <span class="badge">✧</span>
+   </div>
+   <div class="symbol">🔢</div>
    <h2>АРАЛАС САНДАР</h2>
-   <div class="count">6 ОҚУШЫ</div>
-   <div class="names" id="group2">Оқушылар күтілуде...</div>
-  </div>
+   <div class="student-count">6 ОҚУШЫ</div>
+   <div class="names" id="group2">
+    <div>Күтілуде...</div>
+   </div>
+  </section>
 
-  <div class="card">
-   <div class="number">03 • THIRD TEAM</div>
-   <div class="icon">🔄</div>
+  <section class="card">
+   <div class="card-top">
+    <span class="team-number">TEAM 03</span>
+    <span class="badge">✦</span>
+   </div>
+   <div class="symbol">∞</div>
    <h2>КЕРІ САНДАР</h2>
-   <div class="count">5 ОҚУШЫ</div>
-   <div class="names" id="group3">Оқушылар күтілуде...</div>
-  </div>
+   <div class="student-count">5 ОҚУШЫ</div>
+   <div class="names" id="group3">
+    <div>Күтілуде...</div>
+   </div>
+  </section>
 
- </div>
+ </main>
 
- <div class="buttons">
-  <button class="start" id="startBtn" onclick="makeGroups()">▶ БАСТАУ</button>
-  <button class="reset" onclick="resetGroups()">↻ ҚАЙТА БӨЛУ</button>
+ <div class="controls">
+  <button class="start" id="startBtn" onclick="makeGroups()">
+   ▶ БАСТАУ
+  </button>
+  <button class="reset" onclick="resetGroups()">
+   ↻ ҚАЙТА БӨЛУ
+  </button>
  </div>
 
  <div class="status" id="status"></div>
 
- <div class="footer">MATHEMATICS • LEARNING • TEAMWORK</div>
+ <footer class="footer">
+  MATHVERSE • THE WORLD OF MATHEMATICS
+ </footer>
+
 </div>
 
 <script>
-const students = [
+const students=[
 "Абдықүл Сырғалым",
 "Алиасқар Аянұр",
 "Алпысбай Әбдінұр",
@@ -239,28 +389,34 @@ const students = [
 "Шыңғысбай Нұрғиса"
 ];
 
-function shuffle(array){
- let arr=[...array];
- for(let i=arr.length-1;i>0;i--){
+let busy=false;
+
+function shuffle(arr){
+ let a=[...arr];
+ for(let i=a.length-1;i>0;i--){
   let j=Math.floor(Math.random()*(i+1));
-  [arr[i],arr[j]]=[arr[j],arr[i]];
+  [a[i],a[j]]=[a[j],a[i]];
  }
- return arr;
+ return a;
 }
 
 function makeGroups(){
- const btn=document.getElementById("startBtn");
- btn.disabled=true;
+ if(busy)return;
+ busy=true;
 
- document.getElementById("status").textContent="ОҚУШЫЛАР ТОПТАРҒА БӨЛІНУДЕ...";
+ const btn=document.getElementById("startBtn");
+ const status=document.getElementById("status");
+
+ btn.disabled=true;
+ status.textContent="✦ ОҚУШЫЛАР БӨЛІНУДЕ...";
 
  ["group1","group2","group3"].forEach(id=>{
-  document.getElementById(id).innerHTML="✨ Бөлінуде...";
+  document.getElementById(id).innerHTML="<div>✦ Бөлінуде...</div>";
  });
 
- let mixed=shuffle(students);
+ const mixed=shuffle(students);
 
- let groups=[
+ const groups=[
   mixed.slice(0,6),
   mixed.slice(6,12),
   mixed.slice(12,17)
@@ -270,25 +426,32 @@ function makeGroups(){
   groups.forEach((group,index)=>{
    const box=document.getElementById("group"+(index+1));
    box.innerHTML="";
+
    group.forEach((name,i)=>{
-    let item=document.createElement("div");
-    item.textContent=(i+1)+". "+name;
-    item.style.animationDelay=(i*.12)+"s";
+    const item=document.createElement("div");
+    const number=document.createElement("span");
+    number.textContent=String(i+1).padStart(2,"0");
+    item.appendChild(number);
+    item.appendChild(document.createTextNode(name));
+    item.style.animationDelay=(i*0.13)+"s";
     box.appendChild(item);
    });
   });
 
-  document.getElementById("status").textContent="🎉 ТОПТАР СӘТТІ ҚҰРЫЛДЫ!";
+  status.textContent="✦ ТОПТАР СӘТТІ ҚҰРЫЛДЫ! ✦";
   btn.disabled=false;
- },1400);
+  busy=false;
+ },1500);
 }
 
 function resetGroups(){
+ if(busy)return;
+
  ["group1","group2","group3"].forEach(id=>{
-  document.getElementById(id).textContent="Оқушылар күтілуде...";
+  document.getElementById(id).innerHTML="<div>Күтілуде...</div>";
  });
+
  document.getElementById("status").textContent="";
- document.getElementById("startBtn").disabled=false;
 }
 </script>
 
