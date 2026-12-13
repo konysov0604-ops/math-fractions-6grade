@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>6-сынып | Математика</title>
 
 <style>
@@ -60,6 +61,7 @@ body {
     min-height: 100vh;
     padding: 45px 20px;
     text-align: center;
+    background: radial-gradient(circle,#432080,#100c2c);
 }
 
 .lesson h1 {
@@ -70,6 +72,7 @@ body {
 .lesson p {
     font-size: 22px;
     margin-bottom: 30px;
+    line-height: 1.6;
 }
 
 .menu {
@@ -105,21 +108,25 @@ body {
 
 <body>
 
+<!-- БІРІНШІ БЕТ -->
 <section class="cover" id="cover">
+
     <div class="container">
 
-        <!-- ФОТО АТАУЫ -->
-        <img src="https://konysov0604-ops.github.io/math-fractions-6grade/cover.PNG" class="poster" alt="Ашық сабақ">
-
-
+        <img
+        src="https://konysov0604-ops.github.io/math-fractions-6grade/cover.PNG"
+        class="poster"
+        alt="Ашық сабақ">
 
         <button class="start-btn" onclick="startLesson()">
             БАСТАУ →
         </button>
 
     </div>
+
 </section>
 
+<!-- САБАҚ МӘЗІРІ -->
 <section class="lesson" id="lesson">
 
     <h1>МАТЕМАТИКАЛЫҚ ӘЛЕМГЕ ҚОШ КЕЛДІҢ!</h1>
@@ -135,15 +142,15 @@ body {
             📚 Үй жұмысын тексеру
         </button>
 
-        <button>
+        <button onclick="showNewLesson()">
             🧠 Жаңа сабақ
         </button>
 
-        <button>
+        <button onclick="showGame()">
             🎮 Математикалық ойын
         </button>
 
-        <button>
+        <button onclick="showPractice()">
             🏆 Білімді бекіту
         </button>
 
@@ -152,15 +159,33 @@ body {
 </section>
 
 <script>
+
 function startLesson() {
+
     document.getElementById("cover").style.display = "none";
+
     document.getElementById("lesson").style.display = "block";
+
     window.scrollTo(0,0);
+
 }
 
 function showHomework() {
     alert("Үй жұмысы: №625 және №626 есептер");
 }
+
+function showNewLesson() {
+    alert("Жаңа сабақ: Жай бөлшектерді және аралас сандарды бөлу");
+}
+
+function showGame() {
+    alert("Математикалық ойын бөліміне қош келдің!");
+}
+
+function showPractice() {
+    alert("Білімді бекіту бөлімі");
+}
+
 </script>
 
 </body>
